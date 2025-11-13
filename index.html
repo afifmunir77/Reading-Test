@@ -264,11 +264,48 @@
         .results-content {
             background-color: white;
             width: 90%;
-            max-width: 600px;
+            max-width: 800px; /* Increased max-width */
             border-radius: 8px;
             padding: 30px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             text-align: center;
+            max-height: 90vh; /* Added max-height */
+            overflow-y: auto; /* Added overflow-y */
+        }
+
+        .answer-review-container {
+            display: none;
+            margin-top: 20px;
+            text-align: left;
+            border-top: 1px solid #e1e4e8;
+            padding-top: 20px;
+        }
+
+        .review-question {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .review-question p {
+            margin-bottom: 5px;
+        }
+
+        .correct-answer {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .incorrect-answer {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .explanation {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 5px;
         }
         
         .results-title {
@@ -386,7 +423,14 @@
                 <p><strong>Afif Ibn Munir (01788302021)</strong></p>
             </div>
             
-            <button class="close-btn" id="close-results">Close</button>
+            <div>
+                <button class="nav-btn" id="review-answers-btn">Review Answers</button>
+                <button class="close-btn" id="close-results">Close</button>
+            </div>
+
+            <div class="answer-review-container" id="answer-review-container">
+                <!-- Answer review content will be inserted here by JavaScript -->
+            </div>
         </div>
     </div>
 
@@ -422,126 +466,76 @@
                     {
                         type: "matching",
                         text: "1. Which passage discusses the political consequences of the peace treaty?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E discusses the Treaty of Versailles and its consequences, which are political in nature."
                     },
                     {
                         type: "matching",
                         text: "2. Which passage mentions the factors that led a neutral country to join the war?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "D"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "D",
+                        explanation: "Passage D explains the reasons why the United States (a neutral country) entered the war."
                     },
                     {
                         type: "matching",
                         text: "3. Which passage describes the technological innovations that changed combat?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "C"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "C",
+                        explanation: "Passage C lists several new military technologies introduced during WWI."
                     },
                     {
                         type: "matching",
                         text: "4. Which passage explains the system that turned a regional conflict into a global war?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "A"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "A",
+                        explanation: "Passage A describes the complex system of alliances that caused the conflict to escalate."
                     },
                     {
                         type: "matching",
                         text: "5. Which passage details the living conditions and combat environment of soldiers?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "B"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "B",
+                        explanation: "Passage B describes trench warfare and the miserable conditions soldiers faced."
                     },
                     {
                         type: "matching",
                         text: "6. Which passage mentions how the war's outcome created conditions for future conflict?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E explains how the harsh terms of the Treaty of Versailles set the stage for WWII."
                     },
                     {
                         type: "mcq",
                         text: "7. Which TWO factors influenced the United States' entry into WWI according to the passages?",
-                        options: [
-                            "(A) Germany's unrestricted submarine warfare",
-                            "(B) The sinking of the Lusitania",
-                            "(C) The Zimmermann Telegram",
-                            "(D) The Russian Revolution",
-                            "(E) The invasion of Belgium"
-                        ],
+                        options: ["(A) Germany's unrestricted submarine warfare", "(B) The sinking of the Lusitania", "(C) The Zimmermann Telegram", "(D) The Russian Revolution", "(E) The invasion of Belgium"],
                         correct: ["A", "C"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage D explicitly mentions Germany's unrestricted submarine warfare and the Zimmermann Telegram as reasons for the U.S. entry into the war."
                     },
                     {
                         type: "mcq",
                         text: "8. Which TWO military technologies introduced during WWI are mentioned?",
-                        options: [
-                            "(A) Nuclear weapons",
-                            "(B) Poison gas",
-                            "(C) Tanks",
-                            "(D) Jet aircraft",
-                            "(E) Radar systems"
-                        ],
+                        options: ["(A) Nuclear weapons", "(B) Poison gas", "(C) Tanks", "(D) Jet aircraft", "(E) Radar systems"],
                         correct: ["B", "C"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage C mentions poison gas and tanks as new military technologies."
                     },
                     {
                         type: "mcq",
                         text: "9. Which TWO consequences of the Treaty of Versailles are mentioned?",
-                        options: [
-                            "(A) It established the League of Nations",
-                            "(B) It placed full blame on Germany",
-                            "(C) It imposed harsh reparations on Germany",
-                            "(D) It divided Germany into occupation zones",
-                            "(E) It set the stage for WWII"
-                        ],
-                        correct: ["B", "C", "E"],
-                        selectCount: 2
+                        options: ["(A) It established the League of Nations", "(B) It placed full blame on Germany", "(C) It imposed harsh reparations on Germany", "(D) It divided Germany into occupation zones", "(E) It set the stage for WWII"],
+                        correct: ["B", "C"],
+                        selectCount: 2,
+                        explanation: "Passage E states that the treaty placed full blame on Germany and imposed harsh reparations."
                     },
                     {
                         type: "mcq",
                         text: "10. Which TWO characteristics of trench warfare are described?",
-                        options: [
-                            "(A) Comfortable living conditions",
-                            "(B) Miserable conditions",
-                            "(C) 'No man's land' as a killing zone",
-                            "(D) Extensive use of cavalry charges",
-                            "(E) Networks of trenches stretching across borders"
-                        ],
-                        correct: ["B", "C", "E"],
-                        selectCount: 2
+                        options: ["(A) Comfortable living conditions", "(B) Miserable conditions", "(C) 'No man's land' as a killing zone", "(D) Extensive use of cavalry charges", "(E) Networks of trenches stretching across borders"],
+                        correct: ["B", "C"],
+                        selectCount: 2,
+                        explanation: "Passage B describes the miserable conditions and the deadly 'no man's land' associated with trench warfare."
                     }
                 ]
             },
@@ -574,126 +568,76 @@
                     {
                         type: "matching",
                         text: "1. Which passage discusses how an environmental disaster worsened economic conditions?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "C"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "C",
+                        explanation: "Passage C describes the Dust Bowl, an environmental disaster that exacerbated the Great Depression."
                     },
                     {
                         type: "matching",
                         text: "2. Which passage describes the government's response to the economic crisis?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "D"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "D",
+                        explanation: "Passage D explains President Roosevelt's New Deal programs, which were a government response to the crisis."
                     },
                     {
                         type: "matching",
                         text: "3. Which passage explains how the crisis in the financial sector affected ordinary people?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "B"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "B",
+                        explanation: "Passage B describes the banking panics and how bank failures wiped out the savings of millions."
                     },
                     {
                         type: "matching",
                         text: "4. Which passage discusses the event that marked the beginning of the Depression?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "A"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "A",
+                        explanation: "Passage A identifies the Wall Street Crash of 1929 as the start of the Great Depression."
                     },
                     {
                         type: "matching",
                         text: "5. Which passage explains how the Depression contributed to political changes in Europe?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E mentions that economic hardship in Germany helped the Nazi Party rise to power."
                     },
                     {
                         type: "matching",
                         text: "6. Which passage mentions how the Depression finally ended?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E states that the increased production demands of World War II ultimately ended the depression."
                     },
                     {
                         type: "mcq",
                         text: "7. Which TWO New Deal programs are mentioned in the passages?",
-                        options: [
-                            "(A) Civilian Conservation Corps",
-                            "(B) National Recovery Administration",
-                            "(C) Works Progress Administration",
-                            "(D) Tennessee Valley Authority",
-                            "(E) Social Security Act"
-                        ],
-                        correct: ["A", "C", "E"],
-                        selectCount: 2
+                        options: ["(A) Civilian Conservation Corps", "(B) National Recovery Administration", "(C) Works Progress Administration", "(D) Tennessee Valley Authority", "(E) Social Security Act"],
+                        correct: ["A", "C"],
+                        selectCount: 2,
+                        explanation: "Passage D explicitly mentions the Civilian Conservation Corps and the Works Progress Administration."
                     },
                     {
                         type: "mcq",
                         text: "8. Which TWO effects of the Dust Bowl are described?",
-                        options: [
-                            "(A) Improved agricultural productivity",
-                            "(B) Destruction of farmland",
-                            "(C) Migration of farmers to California",
-                            "(D) Development of new irrigation systems",
-                            "(E) Creation of national parks"
-                        ],
+                        options: ["(A) Improved agricultural productivity", "(B) Destruction of farmland", "(C) Migration of farmers to California", "(D) Development of new irrigation systems", "(E) Creation of national parks"],
                         correct: ["B", "C"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage C describes how the Dust Bowl destroyed farmland and forced farmers to migrate."
                     },
                     {
                         type: "mcq",
                         text: "9. Which TWO global impacts of the Great Depression are mentioned?",
-                        options: [
-                            "(A) Rise of the Nazi Party in Germany",
-                            "(B) Spread of communism in China",
-                            "(C) Decline in international trade",
-                            "(D) Formation of the United Nations",
-                            "(E) Beginning of the Cold War"
-                        ],
+                        options: ["(A) Rise of the Nazi Party in Germany", "(B) Spread of communism in China", "(C) Decline in international trade", "(D) Formation of the United Nations", "(E) Beginning of the Cold War"],
                         correct: ["A", "C"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage E mentions the rise of the Nazi Party and a decline in international trade as global impacts."
                     },
                     {
                         type: "mcq",
                         text: "10. Which TWO consequences of the banking crisis are described?",
-                        options: [
-                            "(A) Bank failures",
-                            "(B) Loss of savings for millions",
-                            "(C) Creation of the Federal Reserve",
-                            "(D) Increased international lending",
-                            "(E) Implementation of deposit insurance"
-                        ],
+                        options: ["(A) Bank failures", "(B) Loss of savings for millions", "(C) Creation of the Federal Reserve", "(D) Increased international lending", "(E) Implementation of deposit insurance"],
                         correct: ["A", "B"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage B states that the banking crisis led to bank failures and the loss of savings for millions."
                     }
                 ]
             },
@@ -726,126 +670,76 @@
                     {
                         type: "matching",
                         text: "1. Which passage discusses the systematic extermination of specific population groups?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "B"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "B",
+                        explanation: "Passage B describes the Holocaust, the systematic murder of six million Jews and other targeted groups."
                     },
                     {
                         type: "matching",
                         text: "2. Which passage describes the political conditions that led to the war?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "A"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "A",
+                        explanation: "Passage A discusses the rise of fascist regimes in Germany, Italy, and Japan, which created the conditions for war."
                     },
                     {
                         type: "matching",
                         text: "3. Which passage mentions the military engagements that changed the war's direction?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "C"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "C",
+                        explanation: "Passage C lists major turning points in the war, such as the Battle of Stalingrad and D-Day."
                     },
                     {
                         type: "matching",
                         text: "4. Which passage discusses the development and use of a revolutionary weapon?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "D"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "D",
+                        explanation: "Passage D describes the Manhattan Project and the use of atomic bombs on Hiroshima and Nagasaki."
                     },
                     {
                         type: "matching",
                         text: "5. Which passage explains how the war's outcome reshaped international relations?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E discusses the aftermath of WWII, including the establishment of the UN and the beginning of the Cold War."
                     },
                     {
                         type: "matching",
                         text: "6. Which passage mentions the creation of a new international organization?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E mentions the establishment of the United Nations after the war."
                     },
                     {
                         type: "mcq",
                         text: "7. Which TWO Axis powers are mentioned in the passages?",
-                        options: [
-                            "(A) Nazi Germany",
-                            "(B) Soviet Union",
-                            "(C) Fascist Italy",
-                            "(D) United Kingdom",
-                            "(E) Imperial Japan"
-                        ],
-                        correct: ["A", "C", "E"],
-                        selectCount: 2
+                        options: ["(A) Nazi Germany", "(B) Soviet Union", "(C) Fascist Italy", "(D) United Kingdom", "(E) Imperial Japan"],
+                        correct: ["A", "C"],
+                        selectCount: 2,
+                        explanation: "Passage A mentions Germany, Italy, and Japan as the Axis powers."
                     },
                     {
                         type: "mcq",
                         text: "8. Which TWO groups targeted by the Nazis are mentioned?",
-                        options: [
-                            "(A) Jews",
-                            "(B) Roma",
-                            "(C) African Americans",
-                            "(D) Disabled individuals",
-                            "(E) Business owners"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Jews", "(B) Roma", "(C) African Americans", "(D) Disabled individuals", "(E) Business owners"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage B mentions that the Nazis targeted Jews, Roma, and disabled individuals, among others."
                     },
                     {
                         type: "mcq",
                         text: "9. Which TWO major battles are mentioned as turning points?",
-                        options: [
-                            "(A) Battle of Stalingrad",
-                            "(B) Battle of the Bulge",
-                            "(C) D-Day invasion",
-                            "(D) Battle of Britain",
-                            "(E) Battle of Midway"
-                        ],
-                        correct: ["A", "C", "E"],
-                        selectCount: 2
+                        options: ["(A) Battle of Stalingrad", "(B) Battle of the Bulge", "(C) D-Day invasion", "(D) Battle of Britain", "(E) Battle of Midway"],
+                        correct: ["A", "C"],
+                        selectCount: 2,
+                        explanation: "Passage C identifies the Battle of Stalingrad and the D-Day invasion as major turning points."
                     },
                     {
                         type: "mcq",
                         text: "10. Which TWO outcomes of WWII are mentioned?",
-                        options: [
-                            "(A) Establishment of the United Nations",
-                            "(B) Beginning of the Cold War",
-                            "(C) Creation of the European Union",
-                            "(D) Acceleration of decolonization",
-                            "(E) Formation of NATO"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Establishment of the United Nations", "(B) Beginning of the Cold War", "(C) Creation of the European Union", "(D) Acceleration of decolonization", "(E) Formation of NATO"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage E mentions the establishment of the United Nations and the beginning of the Cold War as outcomes."
                     }
                 ]
             },
@@ -878,126 +772,76 @@
                     {
                         type: "matching",
                         text: "1. Which passage discusses the concept that prevented direct nuclear conflict?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "B"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "B",
+                        explanation: "Passage B explains the doctrine of Mutually Assured Destruction (MAD), which deterred nuclear war."
                     },
                     {
                         type: "matching",
                         text: "2. Which passage describes competitions in scientific and technological achievement?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "D"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "D",
+                        explanation: "Passage D discusses the Space Race, a key area of scientific and technological competition."
                     },
                     {
                         type: "matching",
                         text: "3. Which passage explains the underlying ideological conflict?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "A"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "A",
+                        explanation: "Passage A describes the ideological division between capitalism and communism that fueled the Cold War."
                     },
                     {
                         type: "matching",
                         text: "4. Which passage discusses conflicts where superpowers supported opposing sides?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "C"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "C",
+                        explanation: "Passage C defines and provides examples of proxy wars, where superpowers supported opposing factions."
                     },
                     {
                         type: "matching",
                         text: "5. Which passage describes the events that led to the end of the conflict?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E explains the factors that contributed to the collapse of the Soviet Union and the end of the Cold War."
                     },
                     {
                         type: "matching",
                         text: "6. Which passage mentions a symbolic event representing the end of divisions?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E mentions the fall of the Berlin Wall as a powerful symbol of the end of Cold War divisions."
                     },
                     {
                         type: "mcq",
                         text: "7. Which TWO opposing ideologies are mentioned?",
-                        options: [
-                            "(A) Capitalism",
-                            "(B) Fascism",
-                            "(C) Communism",
-                            "(D) Monarchism",
-                            "(E) Anarchism"
-                        ],
+                        options: ["(A) Capitalism", "(B) Fascism", "(C) Communism", "(D) Monarchism", "(E) Anarchism"],
                         correct: ["A", "C"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage A clearly states that the conflict was between capitalism and communism."
                     },
                     {
                         type: "mcq",
                         text: "8. Which TWO proxy wars are mentioned?",
-                        options: [
-                            "(A) Korean War",
-                            "(B) Vietnam War",
-                            "(C) Gulf War",
-                            "(D) War in Afghanistan",
-                            "(E) Iraq War"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Korean War", "(B) Vietnam War", "(C) Gulf War", "(D) War in Afghanistan", "(E) Iraq War"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage C lists the Korean War and the Vietnam War as notable proxy wars."
                     },
                     {
                         type: "mcq",
                         text: "9. Which TWO Space Race achievements are mentioned?",
-                        options: [
-                            "(A) Launch of Sputnik",
-                            "(B) Moon landing",
-                            "(C) Mars rover",
-                            "(D) International Space Station",
-                            "(E) Hubble Telescope"
-                        ],
+                        options: ["(A) Launch of Sputnik", "(B) Moon landing", "(C) Mars rover", "(D) International Space Station", "(E) Hubble Telescope"],
                         correct: ["A", "B"],
-                        selectCount: 2
+                        selectCount: 2,
+                        explanation: "Passage D mentions the Soviet launch of Sputnik and the American moon landing."
                     },
                     {
                         type: "mcq",
                         text: "10. Which TWO factors contributing to the end of the Cold War are mentioned?",
-                        options: [
-                            "(A) Economic problems",
-                            "(B) Political reforms",
-                            "(C) Military defeat",
-                            "(D) Independence movements",
-                            "(E) Environmental disasters"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Economic problems", "(B) Political reforms", "(C) Military defeat", "(D) Independence movements", "(E) Environmental disasters"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage E lists economic problems and political reforms (glasnost and perestroika) as factors."
                     }
                 ]
             },
@@ -1030,126 +874,76 @@
                     {
                         type: "matching",
                         text: "1. Which passage discusses how the pandemic revealed societal divisions?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "E"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "E",
+                        explanation: "Passage E explains how the pandemic exposed and exacerbated social inequalities."
                     },
                     {
                         type: "matching",
                         text: "2. Which passage describes the scientific response to the health crisis?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "C"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "C",
+                        explanation: "Passage C discusses the unprecedented pace of vaccine development, a key scientific response."
                     },
                     {
                         type: "matching",
                         text: "3. Which passage explains the measures taken to control virus transmission?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "B"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "B",
+                        explanation: "Passage B lists public health responses such as lockdowns, social distancing, and mask mandates."
                     },
                     {
                         type: "matching",
                         text: "4. Which passage discusses the economic consequences of the pandemic?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "D"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "D",
+                        explanation: "Passage D describes the economic impact, including business closures and job losses."
                     },
                     {
                         type: "matching",
                         text: "5. Which passage describes the initial identification and global spread of the virus?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "A"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "A",
+                        explanation: "Passage A details the origins of the virus in Wuhan, China, and its spread."
                     },
                     {
                         type: "matching",
                         text: "6. Which passage mentions how work patterns changed during the pandemic?",
-                        options: [
-                            "(A) Passage A",
-                            "(B) Passage B",
-                            "(C) Passage C",
-                            "(D) Passage D",
-                            "(E) Passage E"
-                        ],
-                        correct: "D"
+                        options: ["(A) Passage A", "(B) Passage B", "(C) Passage C", "(D) Passage D", "(E) Passage E"],
+                        correct: "D",
+                        explanation: "Passage D mentions that the pandemic accelerated trends toward digitalization and remote work."
                     },
                     {
                         type: "mcq",
                         text: "7. Which TWO public health measures are mentioned?",
-                        options: [
-                            "(A) Lockdowns",
-                            "(B) Travel restrictions",
-                            "(C) Mandatory vaccination",
-                            "(D) Social distancing",
-                            "(E) Herd immunity"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Lockdowns", "(B) Travel restrictions", "(C) Mandatory vaccination", "(D) Social distancing", "(E) Herd immunity"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage B explicitly mentions lockdowns and travel restrictions as public health measures."
                     },
                     {
                         type: "mcq",
                         text: "8. Which TWO facts about vaccine development are mentioned?",
-                        options: [
-                            "(A) Unprecedented pace of development",
-                            "(B) Use of mRNA technology",
-                            "(C) Development of a universal coronavirus vaccine",
-                            "(D) High efficacy against severe disease",
-                            "(E) Complete prevention of transmission"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Unprecedented pace of development", "(B) Use of mRNA technology", "(C) Development of a universal coronavirus vaccine", "(D) High efficacy against severe disease", "(E) Complete prevention of transmission"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage C highlights the unprecedented pace of development and the use of mRNA technology."
                     },
                     {
                         type: "mcq",
                         text: "9. Which TWO economic impacts are mentioned?",
-                        options: [
-                            "(A) Business closures",
-                            "(B) Job losses",
-                            "(C) Increased international trade",
-                            "(D) Acceleration of digitalization",
-                            "(E) Reduction in government spending"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) Business closures", "(B) Job losses", "(C) Increased international trade", "(D) Acceleration of digitalization", "(E) Reduction in government spending"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage D mentions business closures and job losses as economic impacts."
                     },
                     {
                         type: "mcq",
                         text: "10. Which TWO vulnerable groups are mentioned?",
-                        options: [
-                            "(A) The elderly",
-                            "(B) Low-income workers",
-                            "(C) Children",
-                            "(D) Racial minorities",
-                            "(E) Healthcare workers"
-                        ],
-                        correct: ["A", "B", "D"],
-                        selectCount: 2
+                        options: ["(A) The elderly", "(B) Low-income workers", "(C) Children", "(D) Racial minorities", "(E) Healthcare workers"],
+                        correct: ["A", "B"],
+                        selectCount: 2,
+                        explanation: "Passage E identifies the elderly and low-income workers as vulnerable populations."
                     }
                 ]
             }
@@ -1307,6 +1101,17 @@
             document.getElementById('close-results').addEventListener('click', function() {
                 document.getElementById('results-page').style.display = 'none';
             });
+
+            document.getElementById('review-answers-btn').addEventListener('click', function() {
+                const reviewContainer = document.getElementById('answer-review-container');
+                if (reviewContainer.style.display === 'none' || reviewContainer.style.display === '') {
+                    reviewContainer.style.display = 'block';
+                    this.textContent = 'Hide Answers';
+                } else {
+                    reviewContainer.style.display = 'none';
+                    this.textContent = 'Review Answers';
+                }
+            });
         }
 
         function updateNavigationButtons() {
@@ -1355,8 +1160,52 @@
             
             document.getElementById('results-message').textContent = message;
             
+            // Populate answer review
+            populateAnswerReview();
+
             // Show results page
             document.getElementById('results-page').style.display = 'flex';
+        }
+
+        function populateAnswerReview() {
+            const reviewContainer = document.getElementById('answer-review-container');
+            reviewContainer.innerHTML = ''; // Clear previous content
+
+            paragraphs.forEach((paragraph, pIndex) => {
+                const paragraphTitle = document.createElement('h3');
+                paragraphTitle.textContent = paragraph.title;
+                reviewContainer.appendChild(paragraphTitle);
+
+                paragraph.questions.forEach((question, qIndex) => {
+                    const userAnswer = userAnswers[pIndex][qIndex];
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'review-question';
+
+                    let reviewHTML = `<p><strong>Question:</strong> ${question.text}</p>`;
+
+                    if (question.type === 'matching') {
+                        const isCorrect = userAnswer === question.correct;
+                        reviewHTML += `<p><strong>Your Answer:</strong> <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">${userAnswer || 'Not answered'}</span></p>`;
+                        if (!isCorrect) {
+                            reviewHTML += `<p><strong>Correct Answer:</strong> <span class="correct-answer">${question.correct}</span></p>`;
+                        }
+                    } else if (question.type === 'mcq') {
+                        const correctAnswers = new Set(question.correct);
+                        const userAnswersSet = new Set(userAnswer);
+                        const isCorrect = userAnswer && userAnswer.length === question.selectCount && userAnswer.every(a => correctAnswers.has(a));
+
+                        reviewHTML += `<p><strong>Your Answer:</strong> <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">${(userAnswer && userAnswer.join(', ')) || 'Not answered'}</span></p>`;
+                        if (!isCorrect) {
+                            reviewHTML += `<p><strong>Correct Answer:</strong> <span class="correct-answer">${question.correct.join(', ')}</span></p>`;
+                        }
+                    }
+
+                    reviewHTML += `<p class="explanation"><strong>Explanation:</strong> ${question.explanation}</p>`;
+
+                    questionElement.innerHTML = reviewHTML;
+                    reviewContainer.appendChild(questionElement);
+                });
+            });
         }
 
         function calculateScore() {
@@ -1372,13 +1221,12 @@
                         }
                     } else if (question.type === 'mcq') {
                         if (userAnswer && userAnswer.length === question.selectCount) {
-                            // Check if all selected answers are correct
                             const allCorrect = userAnswer.every(answer => 
                                 question.correct.includes(answer)
                             );
                             
                             if (allCorrect) {
-                                totalScore += 2; // Each MCQ is worth 2 points
+                                totalScore++; // Each MCQ is worth 1 point
                             }
                         }
                     }
