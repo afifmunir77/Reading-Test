@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Test - Historical Events</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .passage-container {
+            flex: 1;
+            background-color: #fff;
+            padding: 30px;
+            overflow-y: auto;
+            border-right: 1px solid #e1e4e8;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+        
+        .questions-container {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background-color: #f9fafc;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .paragraph-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .passage {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .passage-label {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .progress-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #e8f4fd;
+            border-radius: 5px;
+        }
+        
+        .progress-step {
+            text-align: center;
+            flex: 1;
+            padding: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .progress-step.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .progress-step.completed {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .question-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .option input {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .mcq-group {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #e1e4e8;
+        }
+        
+        .mcq-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .student-info {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            border-left: 4px solid #2980b9;
+        }
+        
+        .student-info h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border-radius: 5px;
+            border-left: 4px solid #f39c12;
+            font-size: 14px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .nav-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            background-color: #2ecc71;
+        }
+        
+        .submit-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        /* Results Page Styles */
+        .results-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .results-content {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .results-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 20px 0;
+        }
+        
+        .results-message {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        
+        .teacher-info {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8f4fd;
+            border-radius: 5px;
+        }
+        
+        .close-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .passage-container {
+                border-right: none;
+                border-bottom: 1px solid #e1e4e8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left side - Reading Passage -->
+        <div class="passage-container">
+            <div class="header">
+                <h1>IELTS READING TEST</h1>
+                <p>Complete all 5 paragraphs and answer 10 questions for each</p>
+            </div>
+            
+            <div class="progress-indicator" id="progress-indicator">
+                <!-- Progress steps will be inserted by JavaScript -->
+            </div>
+            
+            <div id="current-paragraph">
+                <!-- Current paragraph will be inserted by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Right side - Questions -->
+        <div class="questions-container">
+            <div class="header">
+                <h1 id="questions-title">QUESTIONS</h1>
+                <p id="questions-subtitle">Answer the questions based on the passage</p>
+            </div>
+            
+            <div id="current-questions">
+                <!-- Current questions will be inserted by JavaScript -->
+            </div>
+            
+            <div class="student-info">
+                <h3>Student Information</h3>
+                <div class="form-group">
+                    <label for="student-name">Full Name:</label>
+                    <input type="text" id="student-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-id">Student ID:</label>
+                    <input type="text" id="student-id" placeholder="Enter your student ID">
+                </div>
+                
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> After completing the test, please take a screenshot of this page with your answers and student information, and send it to your course teacher:</p>
+                    <p><strong>Afif Ibn Munir (01788302021)</strong></p>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn" disabled>Previous</button>
+                <button class="nav-btn" id="next-btn">Next Paragraph</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div class="results-container" id="results-page">
+        <div class="results-content">
+            <h2 class="results-title">Test Results</h2>
+            <div id="student-details"></div>
+            <div class="score-display" id="score-display">0/50</div>
+            <div class="results-message" id="results-message"></div>
+            
+            <div class="teacher-info">
+                <p><strong>Please take a screenshot of this page and send it to your course teacher:</strong></p>
+                <p><strong>Afif Ibn Munir (01788302021)</strong></p>
+            </div>
+            
+            <button class="close-btn" id="close-results">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Test data - 5 paragraphs with multiple passages (A-E) and 10 questions each
+        const paragraphs = [
+            {
+                title: "World War I",
+                content: `
+                    <div class="paragraph-title">World War I</div>
+                    <div class="passage">
+                        <span class="passage-label">A</span>
+                        <p>The assassination of Archduke Franz Ferdinand of Austria in June 1914 served as the immediate trigger for World War I. This event set in motion a series of diplomatic crises and military mobilizations that quickly escalated into a global conflict. The complex system of alliances between European powers meant that a conflict between two countries could rapidly involve many others.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">B</span>
+                        <p>Trench warfare became the defining characteristic of World War I, particularly on the Western Front. Soldiers lived in miserable conditions in networks of trenches that stretched from the North Sea to the Swiss border. The space between opposing trenches, known as "no man's land," became a deadly killing zone where soldiers faced machine gun fire, artillery barrages, and later, chemical weapons.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">C</span>
+                        <p>World War I saw the introduction of new military technologies that revolutionized warfare. These included machine guns, poison gas, tanks, aircraft, and submarines. These technological advancements dramatically increased the lethality of combat and contributed to the unprecedented casualty rates. The war also saw the first large-scale use of airplanes for reconnaissance and combat purposes.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">D</span>
+                        <p>The United States entered World War I in 1917, after years of maintaining neutrality. Several factors influenced this decision, including Germany's unrestricted submarine warfare, which threatened American shipping, and the Zimmermann Telegram, in which Germany proposed a military alliance with Mexico against the United States. American troops and resources provided a crucial boost to the Allied powers.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">E</span>
+                        <p>The Treaty of Versailles, signed in 1919, formally ended World War I. The treaty placed full blame for the war on Germany and its allies and imposed harsh reparations and territorial losses. These punitive measures created economic instability and resentment in Germany, which Adolf Hitler would later exploit to rise to power, setting the stage for World War II.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "matching",
+                        text: "1. Which passage discusses the political consequences of the peace treaty?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "matching",
+                        text: "2. Which passage mentions the factors that led a neutral country to join the war?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "D"
+                    },
+                    {
+                        type: "matching",
+                        text: "3. Which passage describes the technological innovations that changed combat?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "C"
+                    },
+                    {
+                        type: "matching",
+                        text: "4. Which passage explains the system that turned a regional conflict into a global war?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "A"
+                    },
+                    {
+                        type: "matching",
+                        text: "5. Which passage details the living conditions and combat environment of soldiers?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "B"
+                    },
+                    {
+                        type: "matching",
+                        text: "6. Which passage mentions how the war's outcome created conditions for future conflict?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "mcq",
+                        text: "7. Which TWO factors influenced the United States' entry into WWI according to the passages?",
+                        options: [
+                            "(A) Germany's unrestricted submarine warfare",
+                            "(B) The sinking of the Lusitania",
+                            "(C) The Zimmermann Telegram",
+                            "(D) The Russian Revolution",
+                            "(E) The invasion of Belgium"
+                        ],
+                        correct: ["A", "C"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "8. Which TWO military technologies introduced during WWI are mentioned?",
+                        options: [
+                            "(A) Nuclear weapons",
+                            "(B) Poison gas",
+                            "(C) Tanks",
+                            "(D) Jet aircraft",
+                            "(E) Radar systems"
+                        ],
+                        correct: ["B", "C"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "9. Which TWO consequences of the Treaty of Versailles are mentioned?",
+                        options: [
+                            "(A) It established the League of Nations",
+                            "(B) It placed full blame on Germany",
+                            "(C) It imposed harsh reparations on Germany",
+                            "(D) It divided Germany into occupation zones",
+                            "(E) It set the stage for WWII"
+                        ],
+                        correct: ["B", "C", "E"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "10. Which TWO characteristics of trench warfare are described?",
+                        options: [
+                            "(A) Comfortable living conditions",
+                            "(B) Miserable conditions",
+                            "(C) 'No man's land' as a killing zone",
+                            "(D) Extensive use of cavalry charges",
+                            "(E) Networks of trenches stretching across borders"
+                        ],
+                        correct: ["B", "C", "E"],
+                        selectCount: 2
+                    }
+                ]
+            },
+            {
+                title: "Great Depression",
+                content: `
+                    <div class="paragraph-title">The Great Depression</div>
+                    <div class="passage">
+                        <span class="passage-label">A</span>
+                        <p>The Wall Street Crash of October 1929 marked the beginning of the Great Depression. On October 29, known as Black Tuesday, stock prices collapsed completely, and billions of dollars were lost. This crash destroyed confidence in the economy, leading to reduced consumer spending and investment, which in turn caused business failures and massive unemployment.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">B</span>
+                        <p>Banking panics were a significant feature of the early years of the Great Depression. As people lost confidence in the economy, they rushed to withdraw their savings from banks. Many banks did not have enough reserves to cover all withdrawals and were forced to close. Between 1930 and 1933, about 9,000 banks failed in the United States alone, wiping out the savings of millions of Americans.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">C</span>
+                        <p>The Dust Bowl was an environmental disaster that compounded the economic problems of the Great Depression. Severe drought combined with poor farming practices led to massive dust storms that destroyed farmland across the Great Plains. Many farmers lost their livelihoods and were forced to migrate westward in search of work, particularly to California, where they faced difficult conditions as migrant laborers.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">D</span>
+                        <p>President Franklin D. Roosevelt's New Deal was a series of programs and policies designed to provide relief, recovery, and reform during the Great Depression. Key programs included the Civilian Conservation Corps, which provided jobs for young men; the Works Progress Administration, which created jobs in public works projects; and the Social Security Act, which established a system of retirement benefits.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">E</span>
+                        <p>The global impact of the Great Depression was severe and contributed to political instability worldwide. In Germany, economic hardship created conditions that helped the Nazi Party rise to power. International trade declined dramatically as countries implemented protectionist policies. The depression ultimately ended with the increased production demands of World War II, which stimulated economies and reduced unemployment.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "matching",
+                        text: "1. Which passage discusses how an environmental disaster worsened economic conditions?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "C"
+                    },
+                    {
+                        type: "matching",
+                        text: "2. Which passage describes the government's response to the economic crisis?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "D"
+                    },
+                    {
+                        type: "matching",
+                        text: "3. Which passage explains how the crisis in the financial sector affected ordinary people?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "B"
+                    },
+                    {
+                        type: "matching",
+                        text: "4. Which passage discusses the event that marked the beginning of the Depression?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "A"
+                    },
+                    {
+                        type: "matching",
+                        text: "5. Which passage explains how the Depression contributed to political changes in Europe?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "matching",
+                        text: "6. Which passage mentions how the Depression finally ended?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "mcq",
+                        text: "7. Which TWO New Deal programs are mentioned in the passages?",
+                        options: [
+                            "(A) Civilian Conservation Corps",
+                            "(B) National Recovery Administration",
+                            "(C) Works Progress Administration",
+                            "(D) Tennessee Valley Authority",
+                            "(E) Social Security Act"
+                        ],
+                        correct: ["A", "C", "E"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "8. Which TWO effects of the Dust Bowl are described?",
+                        options: [
+                            "(A) Improved agricultural productivity",
+                            "(B) Destruction of farmland",
+                            "(C) Migration of farmers to California",
+                            "(D) Development of new irrigation systems",
+                            "(E) Creation of national parks"
+                        ],
+                        correct: ["B", "C"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "9. Which TWO global impacts of the Great Depression are mentioned?",
+                        options: [
+                            "(A) Rise of the Nazi Party in Germany",
+                            "(B) Spread of communism in China",
+                            "(C) Decline in international trade",
+                            "(D) Formation of the United Nations",
+                            "(E) Beginning of the Cold War"
+                        ],
+                        correct: ["A", "C"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "10. Which TWO consequences of the banking crisis are described?",
+                        options: [
+                            "(A) Bank failures",
+                            "(B) Loss of savings for millions",
+                            "(C) Creation of the Federal Reserve",
+                            "(D) Increased international lending",
+                            "(E) Implementation of deposit insurance"
+                        ],
+                        correct: ["A", "B"],
+                        selectCount: 2
+                    }
+                ]
+            },
+            {
+                title: "World War II",
+                content: `
+                    <div class="paragraph-title">World War II</div>
+                    <div class="passage">
+                        <span class="passage-label">A</span>
+                        <p>The rise of fascist regimes in the 1930s created the conditions for World War II. In Germany, Adolf Hitler and the Nazi Party came to power, promoting extreme nationalism and territorial expansion. In Italy, Benito Mussolini established a fascist government, while Japan's militaristic government sought to expand its empire in Asia. These aggressive powers would form the Axis alliance.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">B</span>
+                        <p>The Holocaust was the systematic, state-sponsored persecution and murder of six million Jews by the Nazi regime and its collaborators. The Nazis also targeted other groups they deemed inferior or dangerous, including Roma, disabled individuals, Slavic peoples, and political dissidents. The Holocaust represented one of the most horrific examples of human rights abuses in history.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">C</span>
+                        <p>Major turning points in World War II included the Battle of Stalingrad, where Soviet forces halted the German advance into Russia; the D-Day invasion, which established a Western Front in Europe; and the Battle of Midway, which turned the tide of the war in the Pacific. These battles demonstrated the shifting momentum from the Axis to the Allied powers.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">D</span>
+                        <p>The development and use of atomic weapons marked a dramatic escalation in warfare. The Manhattan Project was the secret U.S. program to develop nuclear weapons. In August 1945, the United States dropped atomic bombs on the Japanese cities of Hiroshima and Nagasaki, leading to Japan's surrender and the end of World War II, but at a tremendous human cost.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">E</span>
+                        <p>The aftermath of World War II reshaped the global order. The United Nations was established to promote international cooperation and prevent future conflicts. Europe was divided between Western democracies and Soviet-controlled Eastern Bloc countries, beginning the Cold War. The war also accelerated decolonization movements in Asia and Africa.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "matching",
+                        text: "1. Which passage discusses the systematic extermination of specific population groups?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "B"
+                    },
+                    {
+                        type: "matching",
+                        text: "2. Which passage describes the political conditions that led to the war?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "A"
+                    },
+                    {
+                        type: "matching",
+                        text: "3. Which passage mentions the military engagements that changed the war's direction?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "C"
+                    },
+                    {
+                        type: "matching",
+                        text: "4. Which passage discusses the development and use of a revolutionary weapon?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "D"
+                    },
+                    {
+                        type: "matching",
+                        text: "5. Which passage explains how the war's outcome reshaped international relations?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "matching",
+                        text: "6. Which passage mentions the creation of a new international organization?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "mcq",
+                        text: "7. Which TWO Axis powers are mentioned in the passages?",
+                        options: [
+                            "(A) Nazi Germany",
+                            "(B) Soviet Union",
+                            "(C) Fascist Italy",
+                            "(D) United Kingdom",
+                            "(E) Imperial Japan"
+                        ],
+                        correct: ["A", "C", "E"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "8. Which TWO groups targeted by the Nazis are mentioned?",
+                        options: [
+                            "(A) Jews",
+                            "(B) Roma",
+                            "(C) African Americans",
+                            "(D) Disabled individuals",
+                            "(E) Business owners"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "9. Which TWO major battles are mentioned as turning points?",
+                        options: [
+                            "(A) Battle of Stalingrad",
+                            "(B) Battle of the Bulge",
+                            "(C) D-Day invasion",
+                            "(D) Battle of Britain",
+                            "(E) Battle of Midway"
+                        ],
+                        correct: ["A", "C", "E"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "10. Which TWO outcomes of WWII are mentioned?",
+                        options: [
+                            "(A) Establishment of the United Nations",
+                            "(B) Beginning of the Cold War",
+                            "(C) Creation of the European Union",
+                            "(D) Acceleration of decolonization",
+                            "(E) Formation of NATO"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    }
+                ]
+            },
+            {
+                title: "Cold War",
+                content: `
+                    <div class="paragraph-title">Cold War</div>
+                    <div class="passage">
+                        <span class="passage-label">A</span>
+                        <p>The ideological division between capitalism and communism formed the foundation of the Cold War. The United States and its Western allies promoted democratic capitalism, while the Soviet Union and its Eastern Bloc allies advocated for communism. This ideological conflict shaped international relations for decades and influenced conflicts around the world.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">B</span>
+                        <p>The nuclear arms race was a central feature of the Cold War. Both superpowers developed increasingly powerful nuclear weapons and delivery systems, leading to the doctrine of Mutually Assured Destruction (MAD). This concept held that neither side would initiate a nuclear attack because it would result in the complete annihilation of both the attacker and the defender.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">C</span>
+                        <p>Proxy wars were a key manifestation of Cold War tensions. Instead of direct conflict between the superpowers, they supported opposing sides in regional conflicts. Notable proxy wars included the Korean War, the Vietnam War, and conflicts in Afghanistan and Angola. These wars caused tremendous suffering in the affected countries while allowing the superpowers to compete indirectly.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">D</span>
+                        <p>The Space Race represented another arena of Cold War competition. The Soviet Union launched Sputnik, the first artificial satellite, in 1957, shocking the United States. This led to increased American investment in science education and technology, culminating in the Apollo program that landed Americans on the moon in 1969.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">E</span>
+                        <p>The end of the Cold War came with the collapse of the Soviet Union in 1991. Economic problems, political reforms (glasnost and perestroika), and independence movements in Soviet republics all contributed to this collapse. The fall of the Berlin Wall in 1989 became a powerful symbol of the end of Cold War divisions in Europe.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "matching",
+                        text: "1. Which passage discusses the concept that prevented direct nuclear conflict?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "B"
+                    },
+                    {
+                        type: "matching",
+                        text: "2. Which passage describes competitions in scientific and technological achievement?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "D"
+                    },
+                    {
+                        type: "matching",
+                        text: "3. Which passage explains the underlying ideological conflict?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "A"
+                    },
+                    {
+                        type: "matching",
+                        text: "4. Which passage discusses conflicts where superpowers supported opposing sides?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "C"
+                    },
+                    {
+                        type: "matching",
+                        text: "5. Which passage describes the events that led to the end of the conflict?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "matching",
+                        text: "6. Which passage mentions a symbolic event representing the end of divisions?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "mcq",
+                        text: "7. Which TWO opposing ideologies are mentioned?",
+                        options: [
+                            "(A) Capitalism",
+                            "(B) Fascism",
+                            "(C) Communism",
+                            "(D) Monarchism",
+                            "(E) Anarchism"
+                        ],
+                        correct: ["A", "C"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "8. Which TWO proxy wars are mentioned?",
+                        options: [
+                            "(A) Korean War",
+                            "(B) Vietnam War",
+                            "(C) Gulf War",
+                            "(D) War in Afghanistan",
+                            "(E) Iraq War"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "9. Which TWO Space Race achievements are mentioned?",
+                        options: [
+                            "(A) Launch of Sputnik",
+                            "(B) Moon landing",
+                            "(C) Mars rover",
+                            "(D) International Space Station",
+                            "(E) Hubble Telescope"
+                        ],
+                        correct: ["A", "B"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "10. Which TWO factors contributing to the end of the Cold War are mentioned?",
+                        options: [
+                            "(A) Economic problems",
+                            "(B) Political reforms",
+                            "(C) Military defeat",
+                            "(D) Independence movements",
+                            "(E) Environmental disasters"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    }
+                ]
+            },
+            {
+                title: "COVID-19 Pandemic",
+                content: `
+                    <div class="paragraph-title">COVID-19 Pandemic</div>
+                    <div class="passage">
+                        <span class="passage-label">A</span>
+                        <p>The origins of COVID-19 trace back to late 2019 when cases of a mysterious pneumonia-like illness were first reported in Wuhan, China. The virus, later named SARS-CoV-2, was identified as a novel coronavirus. Its rapid spread globally led the World Health Organization to declare a pandemic in March 2020, highlighting the interconnected nature of the modern world.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">B</span>
+                        <p>Public health responses to the pandemic varied by country but generally included measures such as lockdowns, travel restrictions, social distancing, mask mandates, and contact tracing. These non-pharmaceutical interventions aimed to slow the spread of the virus and prevent healthcare systems from becoming overwhelmed, though they also had significant economic and social costs.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">C</span>
+                        <p>Vaccine development proceeded at an unprecedented pace during the pandemic. Multiple vaccines using different technologies were developed, tested, and authorized for emergency use within a year of the virus's identification. The mRNA vaccines represented a particularly significant technological advancement, demonstrating high efficacy against severe disease and death.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">D</span>
+                        <p>The economic impact of the pandemic was severe and global. Lockdowns and reduced consumer spending led to business closures and massive job losses. Governments responded with unprecedented fiscal stimulus measures, while central banks implemented monetary policies to support economies. The pandemic accelerated trends toward digitalization and remote work.</p>
+                    </div>
+                    <div class="passage">
+                        <span class="passage-label">E</span>
+                        <p>The pandemic exposed and exacerbated existing social inequalities. Vulnerable populations, including the elderly, low-income workers, and racial minorities, experienced disproportionately high rates of infection and mortality. The crisis also highlighted disparities in healthcare access and outcomes between different countries and within societies.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        type: "matching",
+                        text: "1. Which passage discusses how the pandemic revealed societal divisions?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "E"
+                    },
+                    {
+                        type: "matching",
+                        text: "2. Which passage describes the scientific response to the health crisis?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "C"
+                    },
+                    {
+                        type: "matching",
+                        text: "3. Which passage explains the measures taken to control virus transmission?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "B"
+                    },
+                    {
+                        type: "matching",
+                        text: "4. Which passage discusses the economic consequences of the pandemic?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "D"
+                    },
+                    {
+                        type: "matching",
+                        text: "5. Which passage describes the initial identification and global spread of the virus?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "A"
+                    },
+                    {
+                        type: "matching",
+                        text: "6. Which passage mentions how work patterns changed during the pandemic?",
+                        options: [
+                            "(A) Passage A",
+                            "(B) Passage B",
+                            "(C) Passage C",
+                            "(D) Passage D",
+                            "(E) Passage E"
+                        ],
+                        correct: "D"
+                    },
+                    {
+                        type: "mcq",
+                        text: "7. Which TWO public health measures are mentioned?",
+                        options: [
+                            "(A) Lockdowns",
+                            "(B) Travel restrictions",
+                            "(C) Mandatory vaccination",
+                            "(D) Social distancing",
+                            "(E) Herd immunity"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "8. Which TWO facts about vaccine development are mentioned?",
+                        options: [
+                            "(A) Unprecedented pace of development",
+                            "(B) Use of mRNA technology",
+                            "(C) Development of a universal coronavirus vaccine",
+                            "(D) High efficacy against severe disease",
+                            "(E) Complete prevention of transmission"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "9. Which TWO economic impacts are mentioned?",
+                        options: [
+                            "(A) Business closures",
+                            "(B) Job losses",
+                            "(C) Increased international trade",
+                            "(D) Acceleration of digitalization",
+                            "(E) Reduction in government spending"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    },
+                    {
+                        type: "mcq",
+                        text: "10. Which TWO vulnerable groups are mentioned?",
+                        options: [
+                            "(A) The elderly",
+                            "(B) Low-income workers",
+                            "(C) Children",
+                            "(D) Racial minorities",
+                            "(E) Healthcare workers"
+                        ],
+                        correct: ["A", "B", "D"],
+                        selectCount: 2
+                    }
+                ]
+            }
+        ];
+
+        // Initialize the test
+        let currentParagraph = 0;
+        let userAnswers = Array(paragraphs.length).fill().map(() => Array(10).fill(null));
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProgressIndicator();
+            loadParagraph(currentParagraph);
+            setupEventListeners();
+        });
+
+        function initializeProgressIndicator() {
+            const progressIndicator = document.getElementById('progress-indicator');
+            progressIndicator.innerHTML = '';
+            
+            paragraphs.forEach((paragraph, index) => {
+                const step = document.createElement('div');
+                step.className = `progress-step ${index === 0 ? 'active' : ''}`;
+                step.textContent = paragraph.title;
+                step.dataset.index = index;
+                step.addEventListener('click', () => {
+                    if (index <= currentParagraph) {
+                        currentParagraph = index;
+                        loadParagraph(currentParagraph);
+                        updateProgressIndicator();
+                    }
+                });
+                progressIndicator.appendChild(step);
+            });
+        }
+
+        function updateProgressIndicator() {
+            const steps = document.querySelectorAll('.progress-step');
+            steps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === currentParagraph) {
+                    step.classList.add('active');
+                } else if (index < currentParagraph) {
+                    step.classList.add('completed');
+                }
+            });
+        }
+
+        function loadParagraph(index) {
+            const passageContainer = document.getElementById('current-paragraph');
+            const questionsContainer = document.getElementById('current-questions');
+            const questionsTitle = document.getElementById('questions-title');
+            const questionsSubtitle = document.getElementById('questions-subtitle');
+            
+            // Update titles
+            questionsTitle.textContent = `QUESTIONS - ${paragraphs[index].title}`;
+            questionsSubtitle.textContent = `Answer the 10 questions based on the ${paragraphs[index].title} passages`;
+            
+            // Load passage
+            passageContainer.innerHTML = paragraphs[index].content;
+            
+            // Load questions
+            questionsContainer.innerHTML = '';
+            paragraphs[index].questions.forEach((question, qIndex) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                let questionHTML = `<div class="question-text">${question.text}</div>`;
+                questionHTML += `<div class="answer-options">`;
+                
+                if (question.type === 'matching') {
+                    question.options.forEach((option, oIndex) => {
+                        const optionLetter = option.substring(1, 2); // Extract A, B, C, D, E
+                        const isChecked = userAnswers[index][qIndex] === optionLetter ? 'checked' : '';
+                        questionHTML += `
+                            <div class="option">
+                                <input type="radio" id="q${index}-${qIndex}-${oIndex}" name="q${index}-${qIndex}" value="${optionLetter}" ${isChecked}>
+                                <label for="q${index}-${qIndex}-${oIndex}">${option}</label>
+                            </div>
+                        `;
+                    });
+                } else if (question.type === 'mcq') {
+                    question.options.forEach((option, oIndex) => {
+                        const optionLetter = option.substring(1, 2); // Extract A, B, C, D, E
+                        const isChecked = userAnswers[index][qIndex] && userAnswers[index][qIndex].includes(optionLetter) ? 'checked' : '';
+                        questionHTML += `
+                            <div class="option">
+                                <input type="checkbox" id="q${index}-${qIndex}-${oIndex}" name="q${index}-${qIndex}" value="${optionLetter}" ${isChecked}>
+                                <label for="q${index}-${qIndex}-${oIndex}">${option}</label>
+                            </div>
+                        `;
+                    });
+                }
+                
+                questionHTML += `</div>`;
+                questionElement.innerHTML = questionHTML;
+                questionsContainer.appendChild(questionElement);
+            });
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Add event listeners to the newly created inputs
+            addQuestionEventListeners(index);
+        }
+
+        function addQuestionEventListeners(paragraphIndex) {
+            const questions = paragraphs[paragraphIndex].questions;
+            
+            questions.forEach((question, questionIndex) => {
+                if (question.type === 'matching') {
+                    const inputs = document.querySelectorAll(`input[name="q${paragraphIndex}-${questionIndex}"]`);
+                    inputs.forEach(input => {
+                        input.addEventListener('change', function() {
+                            userAnswers[paragraphIndex][questionIndex] = this.value;
+                        });
+                    });
+                } else if (question.type === 'mcq') {
+                    const inputs = document.querySelectorAll(`input[name="q${paragraphIndex}-${questionIndex}"]`);
+                    inputs.forEach(input => {
+                        input.addEventListener('change', function() {
+                            const checkedInputs = document.querySelectorAll(`input[name="q${paragraphIndex}-${questionIndex}"]:checked`);
+                            if (checkedInputs.length > question.selectCount) {
+                                this.checked = false;
+                                return;
+                            }
+                            
+                            const selectedValues = Array.from(checkedInputs).map(input => input.value);
+                            userAnswers[paragraphIndex][questionIndex] = selectedValues;
+                        });
+                    });
+                }
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('prev-btn').addEventListener('click', function() {
+                if (currentParagraph > 0) {
+                    currentParagraph--;
+                    loadParagraph(currentParagraph);
+                    updateProgressIndicator();
+                }
+            });
+            
+            document.getElementById('next-btn').addEventListener('click', function() {
+                if (currentParagraph < paragraphs.length - 1) {
+                    currentParagraph++;
+                    loadParagraph(currentParagraph);
+                    updateProgressIndicator();
+                } else {
+                    // Last paragraph - show results
+                    showResults();
+                }
+            });
+            
+            document.getElementById('close-results').addEventListener('click', function() {
+                document.getElementById('results-page').style.display = 'none';
+            });
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            prevBtn.disabled = currentParagraph === 0;
+            
+            if (currentParagraph === paragraphs.length - 1) {
+                nextBtn.textContent = 'Submit Test';
+                nextBtn.className = 'nav-btn submit-btn';
+            } else {
+                nextBtn.textContent = 'Next Paragraph';
+                nextBtn.className = 'nav-btn';
+            }
+        }
+
+        function showResults() {
+            const studentName = document.getElementById('student-name').value;
+            const studentId = document.getElementById('student-id').value;
+            
+            if (!studentName || !studentId) {
+                alert('Please enter your name and student ID before submitting.');
+                return;
+            }
+            
+            const score = calculateScore();
+            
+            document.getElementById('student-details').innerHTML = `
+                <p><strong>Name:</strong> ${studentName}</p>
+                <p><strong>Student ID:</strong> ${studentId}</p>
+            `;
+            
+            document.getElementById('score-display').textContent = `${score}/50`;
+            
+            let message = '';
+            if (score >= 45) {
+                message = 'Excellent work! You have a comprehensive understanding of these historical events.';
+            } else if (score >= 35) {
+                message = 'Good job! You have a solid understanding of these historical events.';
+            } else if (score >= 25) {
+                message = 'Fair effort. Consider reviewing the material to improve your understanding.';
+            } else {
+                message = 'You may need to study these historical events more thoroughly.';
+            }
+            
+            document.getElementById('results-message').textContent = message;
+            
+            // Show results page
+            document.getElementById('results-page').style.display = 'flex';
+        }
+
+        function calculateScore() {
+            let totalScore = 0;
+            
+            paragraphs.forEach((paragraph, pIndex) => {
+                paragraph.questions.forEach((question, qIndex) => {
+                    const userAnswer = userAnswers[pIndex][qIndex];
+                    
+                    if (question.type === 'matching') {
+                        if (userAnswer === question.correct) {
+                            totalScore++;
+                        }
+                    } else if (question.type === 'mcq') {
+                        if (userAnswer && userAnswer.length === question.selectCount) {
+                            // Check if all selected answers are correct
+                            const allCorrect = userAnswer.every(answer => 
+                                question.correct.includes(answer)
+                            );
+                            
+                            if (allCorrect) {
+                                totalScore += 2; // Each MCQ is worth 2 points
+                            }
+                        }
+                    }
+                });
+            });
+            
+            return totalScore;
+        }
+    </script>
+</body>
+</html>
